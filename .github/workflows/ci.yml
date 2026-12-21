@@ -27,4 +27,18 @@ jobs:
         run: node --test script.test.js
 
       - name: Run HTMLHint
+
+      - name: Prepare website
+        run: |
+          mkdir website
+          cp index.html website/
+          cp -r css website/ || true
+          cp -r js website/ || true
+
+      - name: Upload website artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: website
+          path: website/
+
         run: npx --yes htmlhint "*.html"
